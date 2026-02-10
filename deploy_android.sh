@@ -2,13 +2,25 @@
 # Push model and tokenizer to Android device
 # Usage: ./deploy_android.sh <path_to_model.pte> <path_to_tokenizer.json>
 
-if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 <path_to_model.pte> <path_to_tokenizer.json>"
+
+if [ "$#" -eq 0 ]; then
+    if [ -f "stories110M.pte" ] && [ -f "tokenizer.model" ]; then
+        echo "No arguments provided. Using generated test model 'stories110M.pte' and 'tokenizer.model'."
+        MODEL_PATH="stories110M.pte"
+        TOKENIZER_PATH="tokenizer.model"
+    else
+        echo "Usage: $0 <path_to_model.pte> <path_to_tokenizer>"
+        echo "       Or run ./get_test_model.sh first to generate a test model."
+        exit 1
+    fi
+elif [ "$#" -eq 2 ]; then
+    MODEL_PATH=$1
+    TOKENIZER_PATH=$2
+else
+    echo "Usage: $0 <path_to_model.pte> <path_to_tokenizer>"
     exit 1
 fi
 
-MODEL_PATH=$1
-TOKENIZER_PATH=$2
 
 # Check for ADB device
 if ! adb devices | grep -q "device$"; then
