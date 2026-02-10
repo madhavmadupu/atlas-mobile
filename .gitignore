@@ -3,3 +3,8 @@ executorch-examples/
 *.pte
 *.json
 .DS_Store
+*.pt
+*.pte
+tokenizer.model
+outputs/
+executorch/
