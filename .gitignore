@@ -1,0 +1,5 @@
+executorch-examples/
+*.apk
+*.pte
+*.json
+.DS_Store
